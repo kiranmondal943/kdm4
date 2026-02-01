@@ -1,0 +1,268 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home | Kaydiem Script Lab</title>
+        <meta name="description" content="Kaydiem Script Lab is a leading software company providing advanced custom scripts and digital infrastructure solutions">
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+        <style>
+    :root {
+        --p: #0F172A; --s: #3B82F6; --bg: #ffffff; --txt: #0f172a; --card: #ffffff;
+        --radius: 12px; --nav: rgba(255, 255, 255, 0.95);
+        --h-font: 'Space Grotesk', sans-serif; --b-font: 'Inter', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg); color: var(--txt); font-family: var(--b-font); margin: 0; line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: var(--h-font); color: var(--p); line-height: 1.1; margin-bottom: 1rem; }
+    
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-block; padding: 1rem 2.5rem; border-radius: var(--radius); font-weight: 700; text-decoration: none; transition: 0.3s; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; border: none; text-align: center; }
+    .btn-primary { background: var(--p); color: white; }
+    .btn-accent { background: var(--s); color: white; box-shadow: 0 10px 25px -5px var(--s); }
+    .btn:hover { transform: translateY(-3px); filter: brightness(1.15); }
+    
+    nav { position: fixed; top: 0; width: 100%; z-index: 1000; background: var(--nav); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(100,100,100,0.1); padding: 1rem 0; }
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+    .nav-links a { margin-left: 2rem; text-decoration: none; font-weight: 600; color: var(--txt); font-size: 0.9rem; opacity: 0.8; transition:0.2s; }
+    .nav-links a:hover { opacity: 1; color: var(--s); }
+    
+    .hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('https://lh3.googleusercontent.com/p/AF1QipMzlKE4VH8xVvQuAnzJ8iIGYq_hY7NVoENJeFI4=w408-h272-k-no'); background-size: cover; background-position: center; color: white; padding-top: 80px; }
+    .hero h1 { color: white; font-size: clamp(2.5rem, 8vw, 5rem); margin-bottom: 1.5rem; }
+    .hero p { color: rgba(255,255,255,0.9); font-size: clamp(1.1rem, 2vw, 1.5rem); max-width: 700px; margin: 0 auto 2.5rem auto; }
+    
+    section { padding: 5rem 0; }
+    .section-head { text-align: center; margin-bottom: 4rem; }
+    .section-head h2 { font-size: 2.5rem; }
+    
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .card { background: var(--card); padding: 2rem; border-radius: var(--radius); border: 1px solid rgba(100,100,100,0.1); transition: 0.3s; height: 100%; display: flex; flex-direction: column; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); border-color: var(--s); }
+    
+    .prod-img { width: 100%; height: 250px; object-fit: cover; border-radius: calc(var(--radius) - 4px); margin-bottom: 1.5rem; background: #f1f5f9; }
+    
+    /* FAQ Styling */
+    details { background: var(--card); border: 1px solid rgba(100,100,100,0.1); border-radius: 8px; margin-bottom: 1rem; padding: 1rem; cursor: pointer; }
+    details summary { font-weight: bold; font-size: 1.1rem; }
+    details p { margin-top: 1rem; margin-bottom: 0; opacity: 0.8; }
+
+    /* Footer Logic */
+    footer { background: var(--p); color: white; padding: 4rem 0; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; }
+    .footer a, footer a { color: rgba(255,255,255,0.8) !important; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: 0.3s; }
+    .footer a:hover, footer a:hover { color: #ffffff !important; text-decoration: underline; }
+    
+    /* Product Detail Specifics */
+    .detail-view { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    @media(max-width: 768px) { .detail-view { grid-template-columns: 1fr; } }
+
+    /* Legal Page Formatting */
+    .legal-text h1 { font-size: 3rem; margin-bottom: 2rem; }
+    .legal-text p { margin-bottom: 1.5rem; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; } .reveal.active { opacity: 1; transform: translateY(0); }
+    
+    @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .hero { min-height: 70vh; }
+    }
+    </style>
+        
+    </head>
+    <body>
+        
+    <nav><div class="container nav-flex">
+        <a href="index.html" style="text-decoration:none"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3WLzTCaxmrTfksav50d304iznIvk7hwvcBA&s" height="40"></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#inventory">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="tel:+966572562151" class="btn-accent" style="padding:0.6rem 1.5rem; margin-left:1.5rem; border-radius:50px; color:white !important;">Call Now</a>
+        </div>
+    </div></nav>
+    
+        
+    <section class="hero"><div class="container reveal">
+        <h1>Empower Your Digital Ecosystem</h1>
+        <p>From custom scripts to full-scale software architecture, Kaydiem Script Lab builds the tools that drive modern business.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a href="#inventory" class="btn btn-accent">Explore Now</a>
+            <a href="contact.html" class="btn" style="background:rgba(255,255,255,0.2); backdrop-filter:blur(10px); color:white;">Contact Us</a>
+        </div>
+    </div></section>
+    
+    <div style="background:var(--p); color:white; padding:3rem 0; text-align:center;">
+        <div class="container grid-3">
+            <div class="reveal">
+                <h3 style="color:#ffffff; margin:0; font-size:3rem;">10+</h3>
+                <p style="color:rgba(255,255,255,0.8); margin:0;">Years Experience</p>
+            </div>
+            <div class="reveal">
+                <h3 style="color:#ffffff; margin:0; font-size:3rem;">500+</h3>
+                <p style="color:rgba(255,255,255,0.8); margin:0;">Happy Clients</p>
+            </div>
+            <div class="reveal">
+                <h3 style="color:#ffffff; margin:0; font-size:3rem;">100%</h3>
+                <p style="color:rgba(255,255,255,0.8); margin:0;">Satisfaction</p>
+            </div>
+        </div>
+    </div>
+    
+    <section id="features"><div class="container">
+        <div class="section-head reveal"><h2>Our Expertise</h2></div>
+        <div class="grid-3">
+            <div class="card reveal">
+                <h3 style="color:var(--s); font-size:1.2rem; text-transform:uppercase; letter-spacing:1px;">Global Reach</h3>
+                <p style="opacity:0.8;">We operate in 50+ countries.</p>
+            </div>
+            <div class="card reveal">
+                <h3 style="color:var(--s); font-size:1.2rem; text-transform:uppercase; letter-spacing:1px;">24/7 Support</h3>
+                <p style="opacity:0.8;">Always here when you need us.</p>
+            </div>
+            <div class="card reveal">
+                <h3 style="color:var(--s); font-size:1.2rem; text-transform:uppercase; letter-spacing:1px;">Secure Core</h3>
+                <p style="opacity:0.8;">Bank-grade encryption standard.</p>
+            </div>
+            <div class="card reveal">
+                <h3 style="color:var(--s); font-size:1.2rem; text-transform:uppercase; letter-spacing:1px;">Custom Scripting</h3>
+                <p style="opacity:0.8;">Automation for repetitive workflows.</p>
+            </div>
+            <div class="card reveal">
+                <h3 style="color:var(--s); font-size:1.2rem; text-transform:uppercase; letter-spacing:1px;">Web Development</h3>
+                <p style="opacity:0.8;">High-performance SaaS & Corporate sites.</p>
+            </div>
+            <div class="card reveal">
+                <h3 style="color:var(--s); font-size:1.2rem; text-transform:uppercase; letter-spacing:1px;">ERP Solutions</h3>
+                <p style="opacity:0.8;">Centralized management for your enterprise.</p>
+            </div></div>
+    </div></section>
+    
+    <section id="inventory" style="background:rgba(0,0,0,0.02)"><div class="container">
+        <div class="section-head reveal"><h2>Live Inventory</h2><p>Real-time availability directly from our warehouse.</p></div>
+        <div id="inv-grid" class="grid-3"><div style="grid-column:1/-1; text-align:center; padding:4rem; color:var(--s);">Loading Database...</div></div>
+    </div></section>
+    
+    <script>
+    function parseCSVLine(str) {
+        const res = [];
+        let cur = '';
+        let inQuote = false;
+        for (let i = 0; i < str.length; i++) {
+            const c = str[i];
+            if (c === '"') {
+                if (inQuote && str[i+1] === '"') { cur += '"'; i++; }
+                else { inQuote = !inQuote; }
+            } else if (c === ',' && !inQuote) {
+                res.push(cur.trim()); cur = '';
+            } else { cur += c; }
+        }
+        res.push(cur.trim());
+        return res;
+    }
+
+    async function loadInv() {
+        try {
+            const res = await fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRdan3EnGo3Zp4oqPAdEVlyXXq2N9mny7Ug_NaGViLNh_fxV3n_Zw5Ojur9MH8kkhnxCVM113pQPqQ3/pub?output=csv');
+            const txt = await res.text();
+            const lines = txt.split(/\r\n|\n/);
+            const box = document.getElementById('inv-grid');
+            if(!box) return;
+            box.innerHTML = '';
+            
+            for(let i=1; i<lines.length; i++) {
+                if(!lines[i].trim()) continue;
+                const clean = parseCSVLine(lines[i]);
+                
+                let img = clean[3] && clean[3].length > 5 ? clean[3] : 'https://lh3.googleusercontent.com/p/AF1QipMzlKE4VH8xVvQuAnzJ8iIGYq_hY7NVoENJeFI4=w408-h272-k-no'; 
+                if(clean[6] && clean[6].length > 5) img = clean[6];
+
+                if(clean.length > 1) {
+                    const prodName = encodeURIComponent(clean[0]);
+                    box.innerHTML += `
+                    <div class="card reveal">
+                        <img src="${img}" class="prod-img" onerror="this.src='https://lh3.googleusercontent.com/p/AF1QipMzlKE4VH8xVvQuAnzJ8iIGYq_hY7NVoENJeFI4=w408-h272-k-no'">
+                        <div style="flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <h3>${clean[0]}</h3>
+                                <p style="font-weight:bold; color:var(--s); font-size:1.1rem;">${clean[1]}</p>
+                                <p style="font-size:0.9rem; opacity:0.7; margin-bottom:1rem;">${clean[2] ? clean[2].substring(0,60)+'...' : ''}</p>
+                            </div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                                <a href="product.html?item=${prodName}" class="btn" style="background:#e2e8f0; color:var(--primary); padding:0.8rem; font-size:0.8rem;">View Details</a>
+                                <a href="https://wa.me/+966572562151?text=I am interested in ${prodName}" target="_blank" class="btn-primary btn" style="padding:0.8rem; font-size:0.8rem;">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+            }
+        } catch(e) { console.log(e); }
+    }
+    if(document.getElementById('inv-grid')) window.addEventListener('load', loadInv);
+    </script>
+    
+    
+    <section id="about"><div class="container">
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr; align-items:center;">
+            <div class="reveal">
+                <h2 style="font-size:2.5rem; margin-bottom:1.5rem;">Our Legacy</h2>
+                <div style="font-size:1.1rem; opacity:0.8; margin-bottom:2rem;"><p style='margin-bottom:1rem; opacity:0.8;'>The Future of Digital Architecture</p><p style='margin-bottom:1rem; opacity:0.8;'>Welcome to Kaydiem Script Lab, a hub of technical innovation where code meets creativity. Based in the vibrant tech landscape of Kolkata, we have established ourselves as a premier software laboratory dedicated to developing high-performance scripts, custom software, and digital infrastructure for modern enterprises. Our journey began with a simple mission: to bridge the gap between complex business challenges and elegant technical solutions.</p><p style='margin-bottom:1rem; opacity:0.8;'>Our Philosophy</p><p style='margin-bottom:1rem; opacity:0.8;'>At Kaydiem Script Lab, we believe that software should not just function—it should empower. In an era where digital agility is the hallmark of success, we specialize in building "Liquid Infrastructure"—systems that are fluid, scalable, and resilient. Whether it is automating a repetitive workflow through custom scripting or architecting a full-scale ERP system, our work is defined by precision, security, and a deep understanding of our clients' unique operational DNA.</p><p style='margin-bottom:1rem; opacity:0.8;'>Expertise and Innovation</p><p style='margin-bottom:1rem; opacity:0.8;'>Our team consists of veteran developers, data architects, and creative problem-solvers. We don’t just write lines of code; we craft digital assets. Our expertise spans across multiple domains including web-based SaaS platforms, enterprise automation, and secure database management. By leveraging the Titan Engine and other cutting-edge frameworks, we ensure that every product leaving our lab is optimized for speed and built to withstand the evolving demands of the global market.</p><p style='margin-bottom:1rem; opacity:0.8;'>Why Choose Kaydiem?</p><p style='margin-bottom:1rem; opacity:0.8;'>What sets us apart is our "Lab Approach." Unlike traditional software firms that offer cookie-cutter solutions, we treat every project as a unique experiment in efficiency. We dive deep into your business processes, identifying bottlenecks that others miss. Our commitment to transparency, 24/7 technical support, and ethical coding practices has made us a trusted partner for businesses ranging from local startups to international corporations.</p><p style='margin-bottom:1rem; opacity:0.8;'>Looking Ahead</p><p style='margin-bottom:1rem; opacity:0.8;'>As we move further into the decade of Artificial Intelligence and decentralized systems, Kaydiem Script Lab remains at the forefront of the digital revolution. We are constantly expanding our library of proprietary scripts and refining our methodologies to ensure that our clients are always one step ahead of the competition. At Kaydiem, your vision is the blueprint, and our code is the foundation. Let us build the future of your business together.</p></div>
+            </div>
+            <img src="https://lh3.googleusercontent.com/p/AF1QipMzlKE4VH8xVvQuAnzJ8iIGYq_hY7NVoENJeFI4=w408-h272-k-no" class="reveal" style="width:100%; border-radius:var(--radius); box-shadow:0 20px 50px -20px rgba(0,0,0,0.2); aspect-ratio:4/3; object-fit:cover;">
+        </div>
+    </div></section>
+    <section style="background:#f8fafc"><div class="container"><div class="section-head reveal"><h2>Client Stories</h2></div><div class="grid-3"><div class="card reveal" style="text-align:center;"><i>" The custom scripts from Kaydiem reduced our manual workload by 70%. An absolute game changer for our operations!"</i><br><br><b>- Arjun Mehta, CEO of TechFlow </b></div><div class="card reveal" style="text-align:center;"><i>" Clean code, high performance, and exceptional support. They are easily the most reliable software lab in Kolkata."</i><br><br><b>- Priya Sharma, Digital Director </b></div><div class="card reveal" style="text-align:center;"><i>" Finding a team that understands infrastructure like Kaydiem is rare. Their secure modules are flawless and robust."</i><br><br><b>- James Wilson, IT Operations Manager </b></div><div class="card reveal" style="text-align:center;"><i>" Excellent value for money. The automation tools they built for our inventory management are incredibly intuitive and fast."</i><br><br><b>- S. Chatterjee, Retail Solutions </b></div><div class="card reveal" style="text-align:center;"><i>" Reliable, professional, and fast. Kaydiem Script Lab is our primary partner for all complex backend architecture projects."</i><br><br><b>- Sarah Jenkins, BuildScale Agency </b></div></div></div></section>
+    <section id="faq" style="background:#f8fafc"><div class="container" style="max-width:800px;">
+        <div class="section-head reveal"><h2>Frequently Asked Questions</h2></div>
+        <details class='reveal'><summary>Do you provide custom script development?</summary><p>Yes, we specialize in building bespoke software solutions and scripts tailored specifically to your unique business requirements.</p></details><details class='reveal'><summary>What kind of support is included with purchases?</summary><p>We offer 24/7 technical support for all our premium products to ensure your digital infrastructure always runs smoothly.</p></details><details class='reveal'><summary>Is the source code secure and encrypted?</summary><p>We use industry-standard security protocols and follow bank-grade encryption practices to protect your data and intellectual property.</p></details><details class='reveal'><summary>Do I get free updates for purchased products?</summary><p>Yes, all our standard scripts include free security patches and performance updates for the first 12 months after purchase.</p></details><details class='reveal'><summary>How fast can you deliver a custom software project?</summary><p>While timelines depend on complexity, most custom scripts and modules are developed, tested, and ready for deployment within 7 to 14 business days.</p></details>
+    </div></section>
+    <section style="background:var(--s); color:white; text-align:center;"><div class="container reveal"><h2>Ready to Start?</h2><p style="margin-bottom:2rem;">Let us build your future today.</p><a href="contact.html" class="btn" style="background:white; color:var(--s);">Get a Quote</a></div></section>
+        
+    <footer><div class="container">
+        <div class="footer-grid">
+            <div>
+                <h3 style="color:white; margin-bottom:1.5rem;">Kaydiem Script Lab</h3>
+                <p style="opacity:0.8; font-size:0.9rem;">Kanishka’s House, Garia Station Rd, near Saha Kalibari, Boalia, Garia, Kolkata, Rajpur Sonarpur, West Bengal 700084, India</p>
+                <p style="opacity:0.8; font-size:0.9rem; margin-top:1rem;">kiran@kaydiemscriptlab.com</p>
+                <div style="margin-top:1.5rem; display:flex; gap:1rem;">
+                    <a href="https://www.linkedin.com/in/kiran-deb-mondal-85719b36/" target="_blank">LinkedIn</a><a href="www.instagram.com" target="_blank">Instagram</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="color:white; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:1.5rem;">Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h4 style="color:white; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:1.5rem;">Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.1); margin-top:3rem; padding-top:2rem; text-align:center; opacity:0.4; font-size:0.8rem;">
+            &copy; <a href="https://www.kaydiemscriptlab.com/" target="_blank" style="display:inline; color:white;">Kaydiem Script Lab</a>. Powered by Titan Engine.
+        </div>
+    </div></footer>
+    
+        <a href="https://wa.me/+966572562151" class="wa-float" target="_blank" style="position:fixed; bottom:30px; right:30px; background:#25d366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(37,211,102,0.4); z-index:9999;"><svg style="width:32px;height:32px" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17l-3.12.82l.83-3.04l-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m-3.53 3.16c-.13 0-.35.05-.54.26c-.19.2-.72.7-.72 1.72s.73 2.01.83 2.14c.1.13 1.44 2.19 3.48 3.07c.49.21.87.33 1.16.43c.49.16.94.13 1.29.08c.4-.06 1.21-.5 1.38-.98c.17-.48.17-.89.12-.98c-.05-.09-.18-.13-.37-.23c-.19-.1-.1.13-.1.13s-1.13-.56-1.32-.66c-.19-.1-.32-.15-.45.05c-.13.2-.51.65-.62.78c-.11.13-.23.15-.42.05c-.19-.1-.8-.3-1.53-.94c-.57-.5-1.02-1.12-1.21-1.45c-.11-.19-.01-.29.09-.38c.09-.08.19-.23.29-.34c.1-.11.13-.19.19-.32c.06-.13.03-.24-.01-.34c-.05-.1-.45-1.08-.62-1.48c-.16-.4-.36-.34-.51-.35c-.11-.01-.25-.01-.4-.01Z"/></svg></a>
+        
+    <script>
+    window.addEventListener('scroll', () => {
+        var reveals = document.querySelectorAll('.reveal');
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) { reveals[i].classList.add('active'); }
+        }
+    });
+    window.dispatchEvent(new Event('scroll'));
+    </script>
+    
+        
+    </body>
+    </html>
+    
